@@ -1,0 +1,125 @@
+# velocity-in-rust の設定ファイル
+# 本家 Velocity と同じ項目名なので、既存の velocity.toml をそのまま使えます。
+
+# 待ち受けるアドレス
+bind = "0.0.0.0:25565"
+
+# サーバー一覧に出る説明文。色の付け方:
+#   &a や §a                         基本の16色 (0-9, a-f)
+#   &l 太字  &o 斜体  &n 下線  &m 取り消し線  &k ランダム文字  &r リセット
+#   &#ff8800 や <#ff8800>            好きな色
+#   <gradient:#ff0000:#0000ff>文字</gradient>   グラデーション
+#   <rainbow>文字</rainbow>          虹色
+#   \n                               改行 (2行まで表示されます)
+motd = "&bVelocity in Rust"
+
+# サーバー一覧に出る最大人数 (表示だけで、接続は制限しません)
+show-max-players = 100
+
+# Mojang の認証。必ず true のまま使ってください (false にすると誰でも他人になりすませます)
+online-mode = true
+
+# 認証したときと違う IP からの接続を断る (VPN などが使えなくなることがあります)
+prevent-client-proxy-connections = false
+
+# 本物の UUID・スキン・IP を裏のサーバーへ渡す方式
+#   "modern"      : おすすめ。Fabric は FabricProxy-Lite、Paper は標準機能で対応
+#   "bungeeguard" : BungeeCord 形式 + 秘密キー (BungeeGuard プラグイン用)
+#   "legacy"      : BungeeCord 形式。確認の仕組みがないので、裏のサーバーを外に公開すると危険です
+#   "none"        : 渡さない (バニラ用)
+player-info-forwarding-mode = "modern"
+
+# 秘密キーのファイル。無ければ自動で作ります。中身を裏のサーバー側にも設定してください。
+forwarding-secret-file = "forwarding.secret"
+
+# 同じアカウントでもう一度ログインしたとき、true なら前の接続を切り、false なら新しい方を断る
+kick-existing-players = true
+
+# サーバー一覧で人数にカーソルを合わせたとき、参加者の名前を見せる
+sample-players-in-ping = false
+
+# ログにプレイヤーの IP アドレスを残す
+enable-player-address-logging = true
+
+# 古い Forge クライアント向けに、MOD サーバーだと知らせる
+announce-forge = false
+
+[commands]
+# ゲーム内で /send, /alert, /velocity を使える人 (名前か UUID)。online-mode = true のときだけ有効です。
+admins = []
+# false にすると、/server を使えるのは admins だけになります
+server-command-for-all = true
+
+[servers]
+# 名前 = "アドレス:ポート"
+lobby = "127.0.0.1:25566"
+survival = "127.0.0.1:25567"
+
+# 最初に入るサーバー。落ちていたら次を試します。キックされたときの移動先にもなります。
+try = ["lobby"]
+
+[forced-hosts]
+# 接続に使ったドメインごとに、最初のサーバーを変えられます。
+# "survival.example.com" = ["survival"]
+
+[ping-passthrough]
+# サーバー一覧の内容を、最初に入るサーバーから持ってくる
+version = false
+players = false
+description = false
+favicon = false
+modinfo = false
+
+[query]
+# サーバー監視サイトなどが使う Query (UDP) に答える
+enabled = false
+port = 25565
+map = "Velocity"
+
+[packet-limiter]
+# 1人が送れる量の上限 (1秒あたりの平均)。-1 で無制限。
+# interval は平均をとる秒数です。
+interval = 7
+packets-per-second = -1
+bytes-per-second = -1
+decompressed-bytes-per-second = 5242880
+
+[advanced]
+# この大きさ(バイト)以上のパケットを圧縮。-1 で圧縮なし。
+# 裏のサーバーの network-compression-threshold と同じか、それより大きい値だと最速です。
+compression-threshold = 256
+# 圧縮の強さ 1(速い)～12(小さい)。-1 は自動(1)。
+compression-level = -1
+# 同じ IP からの連続ログインを制限する間隔 (ミリ秒)
+login-ratelimit = 3000
+# 裏のサーバーへの接続を待つ時間 (ミリ秒)
+connection-timeout = 5000
+# 通信が止まったとみなす時間 (ミリ秒)
+read-timeout = 30000
+# 使うスレッド数。0 は CPU に合わせて自動。
+threads = 0
+# 裏のサーバーのMOD・プラグインから、BungeeCord チャンネルでプロキシを操作できるようにする
+bungee-plugin-message-channel = true
+# サーバーとの接続が急に切れたとき、別のサーバーへ移す (false なら切断)
+failover-on-unexpected-server-disconnect = true
+# 他のサーバーから Transfer パケットで送られてきたプレイヤーを受け入れる
+accepts-transfers = false
+# プロキシのコマンドを、ゲーム内の入力候補に出す
+announce-proxy-commands = true
+# コマンドの最短間隔 (ミリ秒)。速すぎる分は裏のサーバーへそのまま渡します (false なら捨てる)。
+command-rate-limit = 50
+forward-commands-if-rate-limited = true
+# 速すぎるコマンドがこの回数を超えて続いたらキック。0 で無効。
+kick-after-rate-limited-commands = 0
+# 入力補完も同じ
+tab-complete-rate-limit = 10
+kick-after-rate-limited-tab-completes = 0
+# ログに残すもの (コマンドには /login のパスワードなども含まれます)
+log-player-connections = true
+log-command-executions = false
+show-ping-requests = false
+# ロードバランサーの PROXY protocol を使う。使うときは、ロードバランサー以外から接続できないようにしてください。
+haproxy-protocol = false
+# Linux 専用
+tcp-fast-open = false
+enable-reuse-port = false
