@@ -2,6 +2,8 @@
 name = "velocity-in-rust"
 version = "0.1.0"
 edition = "2021"
+license = "GPL-3.0-only"
+repository = "https://github.com/maruishi-maruishi/velocity-in-rust"
 description = "Unofficial, lightweight Velocity-style proxy for Minecraft: Java Edition"
 
 [dependencies]

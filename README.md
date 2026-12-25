@@ -75,3 +75,9 @@ For the best throughput, leave compression on in the backend servers and keep th
 - `legacy` and `bungeeguard` forwarding have only been tested against a fake backend
 
 To add a new Minecraft version, see the comment at the top of `src/proto.rs`.
+
+## License
+
+Copyright (C) 2026 maruishi-maruishi
+
+GPL-3.0. See [LICENSE](LICENSE).
